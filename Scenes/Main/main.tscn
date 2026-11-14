@@ -1,6 +1,10 @@
 [gd_scene format=4 uid="uid://v0q4w6ayng5f"]
 
 [ext_resource type="Texture2D" uid="uid://ij2x0umq1c8q" path="res://Assets/Board/Board_tile.png" id="1_1r6ip"]
+[ext_resource type="Script" uid="uid://c0m2pwyd706bo" path="res://Scripts/Main/main.gd" id="1_lixft"]
+[ext_resource type="PackedScene" uid="uid://bp8o4isgl0anj" path="res://Scenes/Pieces/rook.tscn" id="2_qw60k"]
+[ext_resource type="PackedScene" uid="uid://cf6wel3fnkbao" path="res://Scenes/Pieces/char.tscn" id="4_5yls4"]
+[ext_resource type="Script" uid="uid://n7v5506v2uip" path="res://Scripts/Main/start_pos.gd" id="4_p6jpk"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lixft"]
 texture = ExtResource("1_1r6ip")
@@ -11,7 +15,19 @@ texture = ExtResource("1_1r6ip")
 sources/3 = SubResource("TileSetAtlasSource_lixft")
 
 [node name="Main" type="Node2D" unique_id=520569678]
+script = ExtResource("1_lixft")
+rook = ExtResource("2_qw60k")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=221624955]
+y_sort_enabled = true
 tile_map_data = PackedByteArray("AAAAAAAAAwAAAAAAAAABAAAAAwABAAAAAAACAAAAAwAAAAAAAAABAAEAAwAAAAAAAAAAAAIAAwAAAAAAAAACAAIAAwAAAAAAAAABAAMAAwAAAAAAAAAAAAQAAwAAAAAAAAACAAQAAwAAAAAAAAABAAUAAwAAAAAAAAAAAAYAAwAAAAAAAAACAAYAAwAAAAAAAAABAAcAAwAAAAAAAAAAAAEAAwABAAAAAAABAAIAAwABAAAAAAACAAEAAwABAAAAAAAAAAMAAwABAAAAAAACAAMAAwABAAAAAAABAAQAAwABAAAAAAAAAAUAAwABAAAAAAAAAAcAAwABAAAAAAACAAcAAwABAAAAAAABAAYAAwABAAAAAAACAAUAAwABAAAAAAADAAYAAwABAAAAAAADAAQAAwABAAAAAAADAAIAAwABAAAAAAADAAAAAwABAAAAAAAEAAEAAwABAAAAAAAEAAMAAwABAAAAAAAEAAUAAwABAAAAAAAEAAcAAwABAAAAAAAFAAYAAwABAAAAAAAFAAQAAwABAAAAAAAFAAIAAwABAAAAAAAFAAAAAwABAAAAAAAGAAEAAwABAAAAAAAGAAMAAwABAAAAAAAGAAUAAwABAAAAAAAGAAcAAwABAAAAAAAHAAYAAwABAAAAAAAHAAQAAwABAAAAAAAHAAIAAwABAAAAAAAHAAAAAwABAAAAAAADAAcAAwAAAAAAAAAEAAYAAwAAAAAAAAADAAUAAwAAAAAAAAAFAAcAAwAAAAAAAAAGAAYAAwAAAAAAAAAHAAcAAwAAAAAAAAAHAAUAAwAAAAAAAAAFAAUAAwAAAAAAAAAEAAQAAwAAAAAAAAADAAMAAwAAAAAAAAAFAAMAAwAAAAAAAAAGAAQAAwAAAAAAAAAHAAMAAwAAAAAAAAAGAAIAAwAAAAAAAAAEAAIAAwAAAAAAAAADAAEAAwAAAAAAAAAFAAEAAwAAAAAAAAAEAAAAAwAAAAAAAAAGAAAAAwAAAAAAAAAHAAEAAwAAAAAAAAA=")
 tile_set = SubResource("TileSet_htemk")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=934741347]
+offset = Vector2(64, 64)
+
+[node name="start_pos" type="Marker2D" parent="." unique_id=1365187609]
+position = Vector2(56, 120)
+script = ExtResource("4_p6jpk")
+
+[node name="Char" parent="." unique_id=780983868 instance=ExtResource("4_5yls4")]

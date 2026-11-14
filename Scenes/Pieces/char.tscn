@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cf6wel3fnkbao"]
+
+[ext_resource type="Script" uid="uid://jic0xaq4umat" path="res://Scenes/Pieces/char.gd" id="1_e4qox"]
+[ext_resource type="Texture2D" uid="uid://cllntqnfeyte0" path="res://Assets/Pieces/neutral_king.png" id="1_oe2m4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_htemk"]
+radius = 4.1231055
+
+[node name="Char" type="Area2D" unique_id=780983868]
+y_sort_enabled = true
+script = ExtResource("1_e4qox")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1247287467]
+texture = ExtResource("1_oe2m4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1333063559]
+shape = SubResource("CircleShape2D_htemk")

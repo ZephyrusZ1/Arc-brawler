@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://ckf17wvbohwup"]
+
+[ext_resource type="Texture2D" uid="uid://emuy8quv7j4j" path="res://Assets/Pieces/black_king.png" id="1_fhrb4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_htemk"]
+radius = 2.236068
+
+[node name="king" type="Area2D" unique_id=1318948818]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=299228491]
+texture = ExtResource("1_fhrb4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=494428305]
+shape = SubResource("CircleShape2D_htemk")

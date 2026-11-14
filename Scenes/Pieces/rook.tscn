@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bp8o4isgl0anj"]
+
+[ext_resource type="Texture2D" uid="uid://dfm5hdbteei27" path="res://Assets/Pieces/black_knight.png" id="2_qog6q"]
+
+[sub_resource type="GDScript" id="GDScript_ht6x0"]
+script/source = "extends Area2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_htemk"]
+radius = 2.0
+
+[node name="Rook" type="Area2D" unique_id=103677029]
+script = SubResource("GDScript_ht6x0")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=86751527]
+texture = ExtResource("2_qog6q")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=521393208]
+shape = SubResource("CircleShape2D_htemk")
