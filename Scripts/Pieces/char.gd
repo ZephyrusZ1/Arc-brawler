@@ -4,6 +4,9 @@ var current_grid_pos: Vector2i
 const tile_size: Vector2 = Vector2(16, 16)
 @onready var map_layer = $"../TileMapLayer"
 
+signal move
+
+
 func _ready() -> void:
 	hide()
 
@@ -19,10 +22,6 @@ func start(pos):
 	
 
 
-
-
-
-
 func _unhandled_input(event):
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var mouse_pos = get_global_mouse_position()
@@ -36,3 +35,5 @@ func _unhandled_input(event):
 			current_grid_pos = clicked_grid
 			var snapped_local_pos = map_layer.map_to_local(current_grid_pos)
 			global_position = map_layer.to_global(snapped_local_pos)
+			move.emit()
+			

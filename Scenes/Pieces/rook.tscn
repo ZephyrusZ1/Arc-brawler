@@ -5,15 +5,54 @@
 [sub_resource type="GDScript" id="GDScript_ht6x0"]
 script/source = "extends Area2D
 
+var wait_token = 3
+var current_token = 3
+var current_grid_pos: Vector2i
+var map_layer: TileMapLayer
+var player_ref: Node2D
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+
+
+
+func setup(spawn_grid_pos: Vector2i, map_ref: TileMapLayer, player_node: Node2D): # Changed parameter name
+	map_layer = map_ref
+	current_grid_pos = spawn_grid_pos
+	player_ref = player_node 
+	
+	var snapped_local_pos = map_layer.map_to_local(current_grid_pos)
+	global_position = map_layer.to_global(snapped_local_pos)
+	
+	# Connect to the player's signal
+	player_node.move.connect(_on_player_moved)
+
+func _on_player_moved(): # Changed function name
+	current_token -= 1 
+	
+	if current_token <= 0:
+		enemy_move()
+		current_token =  wait_token 
+
+func enemy_move():
+
+	var player_local_pos = map_layer.to_local(player_ref.global_position)
+	var player_grid_pos = map_layer.local_to_map(player_local_pos)
+	
+
+	var distance_x = player_grid_pos.x - current_grid_pos.x
+	var distance_y = player_grid_pos.y - current_grid_pos.y
+	
+	if abs(distance_x) > abs(distance_y):
+		current_grid_pos.x += sign(distance_x)
+	else:
+		current_grid_pos.y += sign(distance_y)
+		
+	current_grid_pos.x = clamp(current_grid_pos.x, 0, 7)
+	current_grid_pos.y = clamp(current_grid_pos.y, 0, 7)
+	
+	var snapped_local_pos = map_layer.map_to_local(current_grid_pos)
+	global_position = map_layer.to_global(snapped_local_pos)
 "
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_htemk"]

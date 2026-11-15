@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://t88t8gnqb686"]
+
+[ext_resource type="Script" uid="uid://befsyh1cx4tk0" path="res://Scripts/Pieces/knight.gd" id="1_13nyu"]
+[ext_resource type="Texture2D" uid="uid://dir7s8q8dbbif" path="res://Assets/Pieces/black_bishop.png" id="2_8vvtn"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_htemk"]
+radius = 3.0
+
+[node name="knight" type="Area2D" unique_id=1490673997]
+script = ExtResource("1_13nyu")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=560350455]
+texture = ExtResource("2_8vvtn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=465169750]
+shape = SubResource("CircleShape2D_htemk")

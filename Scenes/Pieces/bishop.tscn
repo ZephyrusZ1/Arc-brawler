@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cpob0yduuhuoe"]
+
+[ext_resource type="Texture2D" uid="uid://bwm5n2q2a0tvq" path="res://Assets/Pieces/black_rook.png" id="1_cgogy"]
+[ext_resource type="Script" uid="uid://cf0ar4himj4rf" path="res://Scenes/Pieces/bishop.gd" id="1_u5b1v"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_htemk"]
+radius = 2.236068
+
+[node name="Bishop" type="Area2D" unique_id=1606123343]
+script = ExtResource("1_u5b1v")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=392421693]
+texture = ExtResource("1_cgogy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1551883204]
+shape = SubResource("CircleShape2D_htemk")
